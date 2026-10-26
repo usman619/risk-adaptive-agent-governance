@@ -1,0 +1,5 @@
+.env
+.audit/
+.pytest_cache
+**/__pycache__/
+src/ragov.egg-info/
