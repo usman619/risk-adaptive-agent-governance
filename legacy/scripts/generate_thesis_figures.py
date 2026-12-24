@@ -1,8 +1,3 @@
-"""
-Generates 300-DPI publication figures for Section 11 of the MS Thesis Mid Report
-with non-overlapping top-bar legends and a 4-phase hysteresis recovery soak plot.
-"""
-
 from __future__ import annotations
 
 import json
@@ -265,6 +260,9 @@ def plot_cusum_and_psi_soak(out_dir: Path) -> None:
 
 
 def main():
+    """Generates 300-DPI publication figures for Section 11 of the MS Thesis Mid Report
+    with non-overlapping top-bar legends and a 4-phase hysteresis recovery soak plot.
+    """
     out_dir = Path("results/figures")
     out_dir.mkdir(parents=True, exist_ok=True)
     plot_ablation_metrics(Path("results/full_m1_m9_evaluation.json"), out_dir)

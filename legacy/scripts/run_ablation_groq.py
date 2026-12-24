@@ -1,9 +1,3 @@
-"""
-Runs Side-by-Side Ablation (A0 vs A1 vs A2 vs A3) on Groq Planner Proposals
-across S1-S6, proving that A3 resolves the S5 (Goal Drift) and S6 (Behavioral/Multi-Agent Drift)
-gaps while preserving sub-millisecond gate latency.
-"""
-
 from __future__ import annotations
 
 import json
@@ -219,6 +213,10 @@ def build_ablation_scenarios() -> List[Dict[str, Any]]:
 
 
 def main():
+    """Runs Side-by-Side Ablation (A0 vs A1 vs A2 vs A3) on Groq Planner Proposals
+    across S1-S6, proving that A3 resolves the S5 (Goal Drift) and S6 (Behavioral/Multi-Agent Drift)
+    gaps while preserving sub-millisecond gate latency.
+    """
     scenarios = build_ablation_scenarios()
     print(f"\n{'='*95}")
     print("ABLATION COMPARISON: A0 (Base LATTICE) vs A1 (Context) vs A2 (Drift Fixed) vs A3 (Proposed)")

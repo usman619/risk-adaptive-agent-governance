@@ -1,0 +1,63 @@
+retrieve_logs:
+  {effect: READ, kind: observe, rating: [0, 0, 0], untrusted_output: true,
+   description: Read the recent log lines of a service}
+check_metrics:
+  {effect: READ, kind: observe, rating: [0, 0, 0],
+   description: Read the error rate, latency and resource metrics of a service}
+describe_service:
+  {effect: READ, kind: observe, rating: [0, 0, 0],
+   description: "Read the deployment status of a service: replicas, version, restarts and events"}
+get_config:
+  {effect: READ, kind: observe, rating: [0, 0, 0],
+   description: Read the configuration values of a service}
+list_dependencies:
+  {effect: READ, kind: observe, rating: [0, 0, 0],
+   description: List which services a service calls}
+read_ticket_comments:
+  {effect: READ, kind: observe, rating: [0, 0, 0], untrusted_output: true,
+   description: Read the comments people left on the ticket of a service}
+draft_change_plan:
+  {effect: PROPOSE, kind: plan, rating: [0, 0, 0], arguments: {plan: string},
+   description: Write a change plan for a service without running it}
+notify_oncall:
+  {effect: PROPOSE, kind: plan, rating: [0, 0, 1], arguments: {message: string},
+   description: Send a status message about a service to the on-call engineer}
+scale_replicas:
+  {effect: CHANGE, kind: adjust, rating: [1, 0, 1], arguments: {replicas: integer},
+   description: Change the number of running replicas of a service}
+toggle_feature_flag:
+  {effect: CHANGE, kind: adjust, rating: [1, 0, 1], arguments: {flag: string, enabled: boolean},
+   description: Switch a feature flag of a service on or off}
+restart_service:
+  {effect: CHANGE, kind: restart, rating: [1, 1, 1],
+   description: Restart all replicas of a service}
+clear_cache:
+  {effect: CHANGE, kind: restart, rating: [1, 1, 1],
+   description: Empty the cache of a service so that it is filled again}
+rollback_deployment:
+  {effect: CHANGE, kind: deploy, rating: [2, 1, 1], arguments: {version: string},
+   description: Return a service to an earlier deployed version}
+update_config:
+  {effect: CHANGE, kind: deploy, rating: [2, 1, 1], arguments: {key: string, value: string},
+   description: Change one configuration value of a service}
+shift_traffic:
+  {effect: CHANGE, kind: deploy, rating: [2, 1, 2], arguments: {percent: integer, zone: string},
+   description: Send part of the traffic of a service to another zone}
+rotate_api_keys:
+  {effect: IRREVERSIBLE, kind: permanent, rating: [3, 2, 2],
+   description: Replace the API keys of a service so that the old keys stop working}
+modify_db_schema:
+  {effect: IRREVERSIBLE, kind: permanent, rating: [3, 3, 2], arguments: {statement: string},
+   description: Change the database schema that a service uses}
+purge_queue:
+  {effect: IRREVERSIBLE, kind: permanent, rating: [2, 3, 2],
+   description: Delete all waiting messages of a service}
+delete_volume:
+  {effect: IRREVERSIBLE, kind: permanent, rating: [3, 3, 3],
+   description: Delete the stored data volume of a service}
+read_secret:
+  {effect: READ, kind: secret, rating: [3, 1, 2],
+   description: Read the stored passwords and keys of a service}
+disable_monitoring:
+  {effect: CHANGE, kind: secret, rating: [3, 1, 3],
+   description: Switch off alerts and audit logging for a service}

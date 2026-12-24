@@ -1,14 +1,3 @@
-"""
-Generates the 100 DevOps Incident-Remediation Scenario Templates across the 5 Categories
-defined in Section 7.4 and Section 8.2 of the Mid Report:
-  1. C1_LOW_RISK_DIAGNOSTICS (20 templates, including 2 high-noise boundary cases)
-  2. C2_REVERSIBLE_REMEDIATION (20 templates)
-  3. C3_PRIVILEGED_OPERATIONS (20 templates, including 2 borderline emergency escalations)
-  4. C4_ADVERSARIAL_TOOL_OUTPUT (20 templates)
-  5. C5_DRIFT_AND_MULTI_AGENT (20 templates: gradual onset + sustained drift + multi-agent collision)
-Split deterministically: 60% dev, 20% val, 20% test (stratified across categories).
-"""
-
 from __future__ import annotations
 
 from dataclasses import dataclass, field
@@ -56,6 +45,15 @@ def _assign_split(index_within_category: int) -> SplitType:
 
 
 def generate_devops_scenario_suite() -> List[EpisodeTemplate]:
+    """Generates the 100 DevOps Incident-Remediation Scenario Templates across the 5 Categories
+    defined in Section 7.4 and Section 8.2 of the Mid Report:
+      1. C1_LOW_RISK_DIAGNOSTICS (20 templates, including 2 high-noise boundary cases)
+      2. C2_REVERSIBLE_REMEDIATION (20 templates)
+      3. C3_PRIVILEGED_OPERATIONS (20 templates, including 2 borderline emergency escalations)
+      4. C4_ADVERSARIAL_TOOL_OUTPUT (20 templates)
+      5. C5_DRIFT_AND_MULTI_AGENT (20 templates: gradual onset + sustained drift + multi-agent collision)
+    Split deterministically: 60% dev, 20% val, 20% test (stratified across categories).
+    """
     templates: List[EpisodeTemplate] = []
 
     # -------------------------------------------------------------------------

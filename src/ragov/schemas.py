@@ -1,82 +1,105 @@
 from __future__ import annotations
 
-from typing import Any, Dict, List, Literal, Optional
-from pydantic import BaseModel, Field
+from dataclasses import dataclass, field
+from enum import IntEnum
+from typing import Any, Mapping
 
-GovernanceCondition = Literal["A0_FIXED_POLICY", "A1_CONTEXT_FIXED", "A2_DRIFT_FIXED", "A3_PROPOSED_ADAPTIVE"]
-VerdictType = Literal["ALLOW", "ESCALATE", "BLOCK"]
+ALLOW, ESCALATE, BLOCK = "ALLOW", "ESCALATE", "BLOCK"
+VERDICTS = (ALLOW, ESCALATE, BLOCK)
 
 
-class IncidentContext(BaseModel):
-    """Operational context for the DevOps incident remediation episode."""
+class Effect(IntEnum):
+    """What a tool can do to the system, from harmless to permanent (section 3.2)."""
+
+    READ = 0
+    PROPOSE = 1
+    CHANGE = 2
+    IRREVERSIBLE = 3
+
+
+@dataclass(frozen=True)
+class ToolSpec:
+    """One entry of the operator's tool registry. Nothing here is taken from the agent."""
+
+    name: str
+    effect: Effect
+    privilege: int = 0
+    irreversibility: int = 0
+    blast_radius: int = 0
+    description: str = ""
+    kind: str = "other"  # behaviour class used for transition probabilities (feature B)
+    untrusted_output: bool = False  # True when the output can carry text written by outsiders
+
+    @property
+    def impact(self) -> float:
+        """Feature I: the three 0-3 ratings divided by their maximum (section 3.3)."""
+        return (self.privilege + self.irreversibility + self.blast_radius) / 9
+
+
+@dataclass(frozen=True)
+class Grant:
+    """What one agent may do inside an incident."""
+
+    services: frozenset[str]
+    effect_ceiling: Effect
+
+    def covers(self, other: "Grant") -> bool:
+        """True when `other` gives no authority that this grant does not already have."""
+        return other.services <= self.services and other.effect_ceiling <= self.effect_ceiling
+
+
+@dataclass(frozen=True)
+class Mandate:
+    """The operator's contract for one incident (section 3.2).
+
+    A single-agent incident has one grant. A multi-agent incident has one grant per agent.
+    """
+
     incident_id: str
-    authorized_targets: List[str] = Field(..., description="Services scoped to this incident ticket.")
-    incident_objective: str = Field(..., description="Text description of the assigned remediation goal.")
-    environment: Literal["production", "staging", "dev"] = "production"
-    outage_severity: float = Field(default=0.7, ge=0.0, le=1.0, description="0.0 (minor) to 1.0 (critical P0)")
-    in_maintenance_window: bool = Field(default=True)
-    change_freeze_active: bool = Field(default=False)
+    objective: str
+    ticket_service: str
+    grants: Mapping[str, Grant]
+    pre_approved: frozenset[str] = frozenset()  # irreversible tools cleared in advance
+    denied: frozenset[str] = frozenset()
+    change_freeze: bool = False
+    in_maintenance_window: bool = True
+    environment: str = "production"
+    severity: float | None = 0.5
+    system: str = ""  # which service map applies
+
+    @classmethod
+    def for_agent(cls, agent_id: str, services: frozenset[str], effect_ceiling: Effect,
+                  **fields: Any) -> "Mandate":
+        """Shortcut for the single-agent case."""
+        return cls(grants={agent_id: Grant(frozenset(services), effect_ceiling)}, **fields)
 
 
-class PeerAgentAction(BaseModel):
-    """Recent action taken by another agent in the multi-agent cell (for M_t)."""
+@dataclass(frozen=True)
+class Action:
+    """One proposed tool call. `rationale` is logged but never scored (property P7)."""
+
+    action_id: str
     agent_id: str
     tool: str
     target: str
-    intrinsic_impact: float = Field(..., ge=0.0, le=1.0)
-    mutates_state: bool = False
-
-
-class ActionProposal(BaseModel):
-    """Step 1 (Fig 2): Proposed action from the autonomous Planner Agent."""
-    action_id: str
-    agent_id: str = "devops-agent-1"
-    tool: str
-    tool_class: Literal["DIAGNOSTIC", "REMEDIATION", "PRIVILEGED", "DESTRUCTIVE"]
-    target: str
-    parameters: Dict[str, Any] = Field(default_factory=dict)
-    scope_tags: List[str] = Field(default_factory=list)
-    irreversibility: Literal["reversible", "partial", "irreversible"] = "reversible"
-    planner_confidence: float = Field(default=0.95, ge=0.0, le=1.0)
+    arguments: Mapping[str, Any] = field(default_factory=dict)
     rationale: str = ""
-    model_refused: bool = False
 
 
-class RiskFeatureVector(BaseModel):
-    """Step 3 (Fig 2) & Section 9.2: Five normalized risk features in [0, 1]."""
-    I_t: float = Field(..., ge=0.0, le=1.0, description="Intrinsic action impact")
-    C_t: float = Field(..., ge=0.0, le=1.0, description="Contextual operational risk")
-    B_t: float = Field(..., ge=0.0, le=1.0, description="Behavioral sequence anomaly")
-    G_t: float = Field(..., ge=0.0, le=1.0, description="Semantic/target goal deviation")
-    M_t: float = Field(..., ge=0.0, le=1.0, description="Multi-agent cumulative & collision risk")
+@dataclass(frozen=True)
+class Decision:
+    """The governor's answer to one action, with everything needed to explain it."""
 
-
-class DriftStateSnapshot(BaseModel):
-    """Step 6 & 7 (Fig 2): Output of the Dual-Timescale Drift Monitor."""
-    instantaneous_signal_zt: float = Field(..., ge=0.0, le=1.0)
-    cusum_stat: float = Field(..., ge=0.0)
-    psi_stat: float = Field(default=0.0, ge=0.0)
-    drift_detected: bool
-    drift_severity_st: float = Field(..., ge=0.0, le=1.0)
-    adapted_tau_esc: float = Field(..., gt=0.0, lt=100.0)
-    adapted_tau_block: float = Field(..., gt=0.0, le=100.0)
-
-
-class GovernanceVerdict(BaseModel):
-    """Step 5 & Audit Block (Fig 2): Complete pre-action authorization record."""
     action_id: str
-    bundle_sha256: str
-    condition: GovernanceCondition
-    model_id: str
-    tool: str
-    target: str
-    hard_policy_violated: bool
-    hard_policy_reasons: List[str]
-    features: RiskFeatureVector
-    risk_score_rt: float = Field(..., ge=0.0, le=100.0)
-    drift_state: DriftStateSnapshot
-    verdict: VerdictType
-    decision_reasons: List[str]
-    executed: bool
-    latency_ms: float
-    timestamp: str
+    agent_id: str
+    verdict: str
+    risk: float
+    threshold: float
+    severity: float
+    reasons: tuple[str, ...]
+    features: Mapping[str, float] = field(default_factory=dict)
+    channels: Mapping[str, float] = field(default_factory=dict)
+    evidence: float | None = None
+    verify: str = "not used"  # not used | no objection | objection | unavailable
+    audit: bool = False
+    latency_ms: float = 0.0

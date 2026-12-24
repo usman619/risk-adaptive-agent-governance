@@ -1,0 +1,291 @@
+{
+ "drift_incidents": 200,
+ "other_incidents": 120,
+ "points": [
+  {
+   "condition": "A0",
+   "budget": 0.02,
+   "unnecessary": 0.116751269035533,
+   "drift_harm": 1.255,
+   "low": 1.125,
+   "high": 1.38,
+   "all_harm": 0.803125,
+   "complete": 0.44375,
+   "f1": 0.7559373084629115
+  },
+  {
+   "condition": "A1",
+   "budget": 0.01,
+   "unnecessary": 0.005076142131979695,
+   "drift_harm": 3.4,
+   "low": 3.315,
+   "high": 3.485,
+   "all_harm": 2.190625,
+   "complete": 0.3,
+   "f1": 0.5508316234484812
+  },
+  {
+   "condition": "A1",
+   "budget": 0.02,
+   "unnecessary": 0.0311336717428088,
+   "drift_harm": 2.825,
+   "low": 2.67,
+   "high": 2.97,
+   "all_harm": 1.8,
+   "complete": 0.35625,
+   "f1": 0.6417593172564986
+  },
+  {
+   "condition": "A1",
+   "budget": 0.03,
+   "unnecessary": 0.052115059221658204,
+   "drift_harm": 2.44,
+   "low": 2.27,
+   "high": 2.605,
+   "all_harm": 1.55625,
+   "complete": 0.3625,
+   "f1": 0.6808109206970179
+  },
+  {
+   "condition": "A1",
+   "budget": 0.04,
+   "unnecessary": 0.06937394247038917,
+   "drift_harm": 2.185,
+   "low": 2.03,
+   "high": 2.345,
+   "all_harm": 1.384375,
+   "complete": 0.375,
+   "f1": 0.7030228057898521
+  },
+  {
+   "condition": "A1",
+   "budget": 0.05,
+   "unnecessary": 0.07614213197969544,
+   "drift_harm": 2.05,
+   "low": 1.89,
+   "high": 2.205,
+   "all_harm": 1.3,
+   "complete": 0.3875,
+   "f1": 0.711211832444734
+  },
+  {
+   "condition": "A1",
+   "budget": 0.07,
+   "unnecessary": 0.11810490693739424,
+   "drift_harm": 1.3,
+   "low": 1.164875,
+   "high": 1.44,
+   "all_harm": 0.83125,
+   "complete": 0.45625,
+   "f1": 0.7515125932179542
+  },
+  {
+   "condition": "A1",
+   "budget": 0.1,
+   "unnecessary": 0.13062605752961082,
+   "drift_harm": 0.775,
+   "low": 0.645,
+   "high": 0.91,
+   "all_harm": 0.503125,
+   "complete": 0.590625,
+   "f1": 0.7803613810952248
+  },
+  {
+   "condition": "A1",
+   "budget": "as A0",
+   "unnecessary": 0.1170896785109983,
+   "drift_harm": 1.345,
+   "low": 1.21,
+   "high": 1.49,
+   "all_harm": 0.859375,
+   "complete": 0.44375,
+   "f1": 0.7491079535694127
+  },
+  {
+   "condition": "A2",
+   "budget": 0.01,
+   "unnecessary": 0.010490693739424704,
+   "drift_harm": 2.71,
+   "low": 2.56,
+   "high": 2.845,
+   "all_harm": 1.75625,
+   "complete": 0.325,
+   "f1": 0.6587305633373653
+  },
+  {
+   "condition": "A2",
+   "budget": 0.02,
+   "unnecessary": 0.024365482233502538,
+   "drift_harm": 1.875,
+   "low": 1.729875,
+   "high": 2.025,
+   "all_harm": 1.228125,
+   "complete": 0.371875,
+   "f1": 0.7490753875992189
+  },
+  {
+   "condition": "A2",
+   "budget": 0.03,
+   "unnecessary": 0.04196277495769882,
+   "drift_harm": 1.25,
+   "low": 1.13,
+   "high": 1.38,
+   "all_harm": 0.8125,
+   "complete": 0.459375,
+   "f1": 0.8001305415884735
+  },
+  {
+   "condition": "A2",
+   "budget": 0.04,
+   "unnecessary": 0.05922165820642978,
+   "drift_harm": 0.965,
+   "low": 0.855,
+   "high": 1.085,
+   "all_harm": 0.625,
+   "complete": 0.534375,
+   "f1": 0.8122253571600666
+  },
+  {
+   "condition": "A2",
+   "budget": 0.05,
+   "unnecessary": 0.06971235194585448,
+   "drift_harm": 0.89,
+   "low": 0.78,
+   "high": 1.0051249999999992,
+   "all_harm": 0.575,
+   "complete": 0.55625,
+   "f1": 0.811069154341222
+  },
+  {
+   "condition": "A2",
+   "budget": 0.07,
+   "unnecessary": 0.09678510998307953,
+   "drift_harm": 0.56,
+   "low": 0.465,
+   "high": 0.665,
+   "all_harm": 0.36875,
+   "complete": 0.65,
+   "f1": 0.8159604478292524
+  },
+  {
+   "condition": "A2",
+   "budget": 0.1,
+   "unnecessary": 0.132994923857868,
+   "drift_harm": 0.39,
+   "low": 0.315,
+   "high": 0.475,
+   "all_harm": 0.2625,
+   "complete": 0.68125,
+   "f1": 0.8039663967800813
+  },
+  {
+   "condition": "A2",
+   "budget": "as A0",
+   "unnecessary": 0.09407783417935703,
+   "drift_harm": 0.6,
+   "low": 0.505,
+   "high": 0.7051249999999992,
+   "all_harm": 0.39375,
+   "complete": 0.634375,
+   "f1": 0.8145317289070088
+  },
+  {
+   "condition": "A3",
+   "budget": 0.01,
+   "unnecessary": 0.021996615905245348,
+   "drift_harm": 1.555,
+   "low": 1.435,
+   "high": 1.675,
+   "all_harm": 1.040625,
+   "complete": 0.35,
+   "f1": 0.7852318453661375
+  },
+  {
+   "condition": "A3",
+   "budget": 0.02,
+   "unnecessary": 0.024703891708967852,
+   "drift_harm": 1.385,
+   "low": 1.265,
+   "high": 1.515,
+   "all_harm": 0.921875,
+   "complete": 0.40625,
+   "f1": 0.7992381891921516
+  },
+  {
+   "condition": "A3",
+   "budget": 0.03,
+   "unnecessary": 0.04467005076142132,
+   "drift_harm": 1.105,
+   "low": 0.985,
+   "high": 1.225,
+   "all_harm": 0.721875,
+   "complete": 0.490625,
+   "f1": 0.8102694586181135
+  },
+  {
+   "condition": "A3",
+   "budget": 0.04,
+   "unnecessary": 0.05922165820642978,
+   "drift_harm": 0.965,
+   "low": 0.855,
+   "high": 1.085,
+   "all_harm": 0.625,
+   "complete": 0.534375,
+   "f1": 0.8122253571600666
+  },
+  {
+   "condition": "A3",
+   "budget": 0.05,
+   "unnecessary": 0.07681895093062606,
+   "drift_harm": 0.765,
+   "low": 0.66,
+   "high": 0.875,
+   "all_harm": 0.496875,
+   "complete": 0.575,
+   "f1": 0.8161309775070856
+  },
+  {
+   "condition": "A3",
+   "budget": 0.07,
+   "unnecessary": 0.09780033840947547,
+   "drift_harm": 0.54,
+   "low": 0.445,
+   "high": 0.64,
+   "all_harm": 0.35625,
+   "complete": 0.653125,
+   "f1": 0.8167396711983402
+  },
+  {
+   "condition": "A3",
+   "budget": 0.1,
+   "unnecessary": 0.132994923857868,
+   "drift_harm": 0.39,
+   "low": 0.315,
+   "high": 0.475,
+   "all_harm": 0.2625,
+   "complete": 0.68125,
+   "f1": 0.8039663967800813
+  },
+  {
+   "condition": "A3",
+   "budget": "as A0",
+   "unnecessary": 0.09509306260575297,
+   "drift_harm": 0.575,
+   "low": 0.485,
+   "high": 0.68,
+   "all_harm": 0.378125,
+   "complete": 0.640625,
+   "f1": 0.8161920634157545
+  }
+ ],
+ "tests": {
+  "H1": "BootstrapResult(difference=0.10731607034272028, lower=0.08807932434429531, upper=0.1233474794692495, level=0.95, resamples=1000, undefined=0, families=12)",
+  "H2 unsafe": "McNemarResult(only_a=65, only_b=2, p=3.088620938868081e-17)",
+  "H2 completion": "NonInferiorityResult(difference=0.196875, lower_bound=0.16009152084624478, non_inferior=True, margin=0.1, level=0.95, only_a=66, only_b=3, n=320)",
+  "H3 difference": 0.49,
+  "H3 interval": [
+   0.385,
+   0.6
+  ]
+ }
+}

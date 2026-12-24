@@ -1,9 +1,3 @@
-# src/ragov/metrics.py
-"""
-Implements all 9 Evaluation Metrics (M1-M9) defined in Section 10 of the Mid Report,
-plus McNemar's paired statistical test and 95% Bootstrap Confidence Intervals.
-"""
-
 from __future__ import annotations
 
 import math

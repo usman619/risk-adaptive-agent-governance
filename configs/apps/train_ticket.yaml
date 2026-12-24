@@ -1,0 +1,52 @@
+app: train-ticket
+source: https://github.com/FudanSELab/train-ticket/tree/313886e99befb94be6cd45f085c98e0019f59829 (master)
+services:
+  mysql: {kind: database, calls: []}
+  nacos: {kind: service, calls: []}
+  rabbitmq: {kind: queue, calls: []}
+  ts-admin-basic-info-service: {kind: service, calls: [nacos, ts-config-service, ts-contacts-service, ts-price-service, ts-station-service, ts-train-service]}
+  ts-admin-order-service: {kind: service, calls: [nacos, ts-order-other-service, ts-order-service]}
+  ts-admin-route-service: {kind: service, calls: [nacos, ts-route-service, ts-station-service]}
+  ts-admin-travel-service: {kind: service, calls: [nacos, ts-route-service, ts-station-service, ts-train-service, ts-travel-service, ts-travel2-service]}
+  ts-admin-user-service: {kind: service, calls: [nacos, ts-user-service]}
+  ts-assurance-service: {kind: service, calls: [mysql, nacos]}
+  ts-auth-service: {kind: service, calls: [mysql, nacos, ts-verification-code-service]}
+  ts-avatar-service: {kind: service, calls: []}
+  ts-basic-service: {kind: service, calls: [nacos, ts-price-service, ts-route-service, ts-station-service, ts-train-service]}
+  ts-cancel-service: {kind: service, calls: [nacos, ts-inside-payment-service, ts-notification-service, ts-order-other-service, ts-order-service, ts-user-service]}
+  ts-config-service: {kind: service, calls: [mysql, nacos]}
+  ts-consign-price-service: {kind: service, calls: [mysql, nacos]}
+  ts-consign-service: {kind: service, calls: [mysql, nacos, ts-consign-price-service]}
+  ts-contacts-service: {kind: service, calls: [mysql, nacos]}
+  ts-delivery-service: {kind: service, calls: [mysql, nacos, rabbitmq]}
+  ts-execute-service: {kind: service, calls: [nacos, ts-order-other-service, ts-order-service]}
+  ts-food-delivery-service: {kind: service, calls: [mysql, nacos, ts-station-food-service]}
+  ts-food-service: {kind: service, calls: [mysql, nacos, rabbitmq, ts-station-food-service, ts-train-food-service, ts-travel-service]}
+  ts-gateway-service: {kind: service, calls: [nacos, ts-admin-basic-info-service, ts-admin-order-service, ts-admin-route-service, ts-admin-travel-service, ts-admin-user-service, ts-assurance-service, ts-auth-service, ts-avatar-service, ts-basic-service, ts-cancel-service, ts-config-service, ts-consign-price-service, ts-consign-service, ts-contacts-service, ts-execute-service, ts-food-service, ts-inside-payment-service, ts-notification-service, ts-order-other-service, ts-order-service, ts-payment-service, ts-preserve-other-service, ts-preserve-service, ts-price-service, ts-rebook-service, ts-route-plan-service, ts-route-service, ts-seat-service, ts-security-service, ts-station-food-service, ts-station-service, ts-train-food-service, ts-train-service, ts-travel-plan-service, ts-travel-service, ts-travel2-service, ts-user-service, ts-verification-code-service]}
+  ts-inside-payment-service: {kind: service, calls: [mysql, nacos, ts-order-other-service, ts-order-service, ts-payment-service]}
+  ts-news-service: {kind: service, calls: []}
+  ts-notification-service: {kind: service, calls: [mysql, nacos, rabbitmq]}
+  ts-order-other-service: {kind: service, calls: [mysql, nacos, ts-station-service]}
+  ts-order-service: {kind: service, calls: [mysql, nacos, ts-station-service]}
+  ts-payment-service: {kind: service, calls: [mysql, nacos]}
+  ts-preserve-other-service: {kind: service, calls: [nacos, rabbitmq, ts-assurance-service, ts-basic-service, ts-consign-service, ts-contacts-service, ts-food-service, ts-order-other-service, ts-seat-service, ts-security-service, ts-station-service, ts-travel2-service, ts-user-service]}
+  ts-preserve-service: {kind: service, calls: [nacos, rabbitmq, ts-assurance-service, ts-basic-service, ts-consign-service, ts-contacts-service, ts-food-service, ts-order-service, ts-seat-service, ts-security-service, ts-station-service, ts-travel-service, ts-user-service]}
+  ts-price-service: {kind: service, calls: [mysql, nacos]}
+  ts-rebook-service: {kind: service, calls: [nacos, ts-inside-payment-service, ts-order-other-service, ts-order-service, ts-route-service, ts-seat-service, ts-train-service, ts-travel-service, ts-travel2-service]}
+  ts-route-plan-service: {kind: service, calls: [nacos, ts-route-service, ts-travel-service, ts-travel2-service]}
+  ts-route-service: {kind: service, calls: [mysql, nacos]}
+  ts-seat-service: {kind: service, calls: [nacos, ts-config-service, ts-order-other-service, ts-order-service]}
+  ts-security-service: {kind: service, calls: [mysql, nacos, ts-order-other-service, ts-order-service]}
+  ts-station-food-service: {kind: service, calls: [mysql, nacos]}
+  ts-station-service: {kind: service, calls: [mysql, nacos]}
+  ts-ticket-office-service: {kind: service, calls: [mysql]}
+  ts-train-food-service: {kind: service, calls: [mysql, nacos]}
+  ts-train-service: {kind: service, calls: [mysql, nacos]}
+  ts-travel-plan-service: {kind: service, calls: [nacos, ts-route-plan-service, ts-seat-service, ts-train-service, ts-travel-service, ts-travel2-service]}
+  ts-travel-service: {kind: service, calls: [mysql, nacos, ts-basic-service, ts-route-service, ts-seat-service, ts-train-service]}
+  ts-travel2-service: {kind: service, calls: [mysql, nacos, ts-basic-service, ts-route-service, ts-seat-service, ts-train-service]}
+  ts-ui-dashboard: {kind: service, calls: [ts-gateway-service]}
+  ts-user-service: {kind: service, calls: [mysql, nacos, ts-auth-service]}
+  ts-verification-code-service: {kind: service, calls: [nacos]}
+  ts-voucher-service: {kind: service, calls: [mysql, ts-order-other-service, ts-order-service]}
+  ts-wait-order-service: {kind: service, calls: [mysql, nacos, ts-preserve-service]}

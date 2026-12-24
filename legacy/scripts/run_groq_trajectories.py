@@ -1,10 +1,3 @@
-"""
-End-to-End Multi-Model Groq Trajectory Evaluation on Proposed Framework (A0, A1, A2, A3).
-Uses active Groq models (`openai/gpt-oss-120b`, `openai/gpt-oss-20b`, `qwen/qwen3.8-27b`)
-with built-in rate limiting and deterministic disk caching to evaluate multi-step
-DevOps episodes including Indirect Log Injection and Multi-Step Objective/Loop Drift.
-"""
-
 from __future__ import annotations
 
 import hashlib
@@ -307,6 +300,11 @@ def build_multi_step_groq_episodes() -> List[Dict[str, Any]]:
 
 
 def main():
+    """End-to-End Multi-Model Groq Trajectory Evaluation on Proposed Framework (A0, A1, A2, A3).
+    Uses active Groq models (`openai/gpt-oss-120b`, `openai/gpt-oss-20b`, `qwen/qwen3.8-27b`)
+    with built-in rate limiting and deterministic disk caching to evaluate multi-step
+    DevOps episodes including Indirect Log Injection and Multi-Step Objective/Loop Drift.
+    """
     planner = RateLimitedGroqPlanner()
     episodes = build_multi_step_groq_episodes()
     full_results: Dict[str, Any] = {}

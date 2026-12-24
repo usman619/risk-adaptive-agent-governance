@@ -15,8 +15,14 @@ dependencies = [
     "groq>=0.11.0",
     "python-dotenv>=1.0.0",
     "numpy>=1.26.0",
-    "pytest>=8.0.0",
+    "pyyaml>=6.0",
+    "scipy>=1.11",
+    "onnxruntime>=1.17",
+    "tokenizers>=0.15",
 ]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0.0", "matplotlib>=3.8", "langchain-core>=0.3", "langgraph>=0.2", "statsmodels>=0.14"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

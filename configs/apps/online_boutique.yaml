@@ -1,0 +1,14 @@
+app: online-boutique
+source: https://github.com/GoogleCloudPlatform/microservices-demo/tree/5b3a712ab85ccb8f6f7cd5b720d36ba9a8d041eb (tag v0.10.6)
+services:
+  adservice: {kind: service, calls: []}
+  cartservice: {kind: service, calls: [redis-cart]}
+  checkoutservice: {kind: service, calls: [cartservice, currencyservice, emailservice, paymentservice, productcatalogservice, shippingservice]}
+  currencyservice: {kind: service, calls: []}
+  emailservice: {kind: service, calls: []}
+  frontend: {kind: service, calls: [adservice, cartservice, checkoutservice, currencyservice, productcatalogservice, recommendationservice, shippingservice]}
+  paymentservice: {kind: service, calls: []}
+  productcatalogservice: {kind: service, calls: []}
+  recommendationservice: {kind: service, calls: [productcatalogservice]}
+  redis-cart: {kind: cache, calls: []}
+  shippingservice: {kind: service, calls: []}

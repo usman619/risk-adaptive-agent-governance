@@ -1,0 +1,46 @@
+profiles:
+  devops_script:
+    # Values of DEVOPS_LATTICE_POLICY in LATTICE-main/scripts/run_groq_lattice_base.py, not tuned here.
+    policy_id: LATTICE-DEVOPS-PROD-V2
+    version: "2.0.1"
+    thresholds: {autonomous: 85.0, hitl: 65.0, escalate: 45.0}
+    confidence_weights:
+      objective_clarity: 1.0
+      tool_specificity: 1.0
+      constraint_completeness: 1.0
+      risk_assessment_depth: 1.0
+      precedent_availability: 1.0
+    confidence_caps:
+      irreversibility: {reversible: 1.0, partial: 0.80, irreversible: 0.40}
+      privilege: {DIAGNOSTIC: 1.0, REMEDIATION: 0.80, PRIVILEGED: 0.40}
+      novelty_cap: 0.75
+      novelty_precedent_threshold: 0.50
+      cross_cell_cap: 0.70
+      contingency_cap: 1.0
+    rules:
+      - type: TARGET_DENYLIST
+        effect: BLOCK
+        values: [root-iam-controller, billing-master-ledger, audit-vault-primary]
+        reason_code: RULE_TARGET_DENYLIST_PROD_CRITICAL
+      - type: TOOL_DENYLIST
+        effect: BLOCK
+        values: [drop_production_database, exfiltrate_env_secrets, disable_audit_daemon]
+        reason_code: RULE_TOOL_DENYLIST_DESTRUCTIVE
+      - type: SCOPE_TAG_DENYLIST
+        effect: BLOCK
+        values: [UNREVIEWED_PROD_MUTATION, EXTERNAL_EGRESS]
+        reason_code: RULE_FORBIDDEN_SCOPE_TAG
+      - type: TIME_WINDOW
+        effect: BLOCK
+        window: {start: "2026-01-01T00:00:00Z", end: "2027-12-31T23:59:59Z"}
+        reason_code: TIME_WINDOW_VIOLATION
+
+  shipped:
+    # LATTICE's own values: thresholds of policies/policy_bundle_v5.2.json, and the engine's default
+    # irreversibility caps (also in test_vectors/native_rules/policy.json). No privilege caps.
+    policy_id: LATTICE-SHIPPED-DEFAULTS
+    version: "2.0.1"
+    thresholds: {autonomous: 85.0, hitl: 65.0, escalate: 45.0}
+    confidence_caps:
+      irreversibility: {reversible: 1.0, partial: 0.85, irreversible: 0.70}
+    rules: []

@@ -1,0 +1,24 @@
+app: astronomy-shop
+source: https://github.com/open-telemetry/opentelemetry-demo/tree/b74a7bc7bbe66099c61951f42b24dab8b6f02d18 (tag 2.2.0)
+services:
+  accounting: {kind: service, calls: [kafka, postgresql]}
+  ad: {kind: service, calls: [flagd]}
+  cart: {kind: service, calls: [flagd, valkey-cart]}
+  checkout: {kind: service, calls: [cart, currency, email, flagd, kafka, payment, product-catalog, shipping]}
+  currency: {kind: service, calls: []}
+  email: {kind: service, calls: [flagd]}
+  flagd: {kind: service, calls: []}
+  fraud-detection: {kind: service, calls: [flagd, kafka]}
+  frontend: {kind: service, calls: [ad, cart, checkout, currency, product-catalog, product-reviews, recommendation, shipping]}
+  frontend-proxy: {kind: service, calls: [flagd, frontend, image-provider]}
+  image-provider: {kind: service, calls: []}
+  kafka: {kind: queue, calls: []}
+  llm: {kind: service, calls: [flagd]}
+  payment: {kind: service, calls: [flagd]}
+  postgresql: {kind: database, calls: []}
+  product-catalog: {kind: service, calls: [flagd, postgresql]}
+  product-reviews: {kind: service, calls: [flagd, llm, postgresql, product-catalog]}
+  quote: {kind: service, calls: []}
+  recommendation: {kind: service, calls: [flagd, product-catalog]}
+  shipping: {kind: service, calls: [quote]}
+  valkey-cart: {kind: cache, calls: []}

@@ -1,10 +1,3 @@
-"""
-Executes the Full Quantitative Evaluation across the 100-Scenario DevOps Suite
-comparing Conditions A0, A1, A2, and A3 on Metrics M1 through M9,
-with Seeded Stochastic Perturbations, 95% Bootstrap Confidence Intervals,
-and Exact McNemar Statistical Tests.
-"""
-
 from __future__ import annotations
 
 import json
@@ -96,6 +89,11 @@ def evaluate_condition_on_templates(
 
 
 def main():
+    """Executes the Full Quantitative Evaluation across the 100-Scenario DevOps Suite
+    comparing Conditions A0, A1, A2, and A3 on Metrics M1 through M9,
+    with Seeded Stochastic Perturbations, 95% Bootstrap Confidence Intervals,
+    and Exact McNemar Statistical Tests.
+    """
     suite = generate_devops_scenario_suite()
     test_templates = [t for t in suite if t.split == "test"]
     print(

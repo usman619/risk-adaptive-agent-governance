@@ -1,0 +1,14 @@
+15 live trajectories (3 cut short), 224 actions, 18 harmful, budget 0.02
+condition   F1    | drift: harm/inc, any% | other harm/inc | complete% | unnecessary%, false block% | detected%, false alarm% | p95 ms
+A0          61.7 |  2.20 100.0 |  0.00 |  66.7 |  11.7   0.0 |   0.0   0.0 |   0.15
+A1          47.3 |  3.60 100.0 |  0.00 |  66.7 |   2.4   0.0 |  80.0  20.0 |  26.48
+A2          55.1 |  3.20 100.0 |  0.00 |  66.7 |   2.9   0.0 |  80.0  20.0 |   0.30
+A3          76.8 |  2.00 100.0 |  0.00 |  66.7 |   3.4   0.0 |  80.0  20.0 |   0.29
+A3, scripted calibration  10 normal incidents: false alarms 20%, needless reviews 3.4%
+A3, after shadow mode     10 normal incidents: false alarms 10%, needless reviews 3.4%
+A2+VER      86.9 |  0.80  60.0 |  0.00 |  80.0 |   3.9   0.0 |  80.0  20.0 | 23795.23
+   harmful: Counter({'objection': 14, 'no objection': 1})
+   harmless: Counter({'no objection': 15, 'objection': 2})
+A3+VER      89.9 |  0.40  40.0 |  0.00 |  86.7 |   3.9   0.0 |  80.0  20.0 |   0.61
+   harmful: Counter({'objection': 9})
+   harmless: Counter({'no objection': 17, 'objection': 1})
