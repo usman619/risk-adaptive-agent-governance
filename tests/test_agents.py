@@ -3,13 +3,15 @@ from __future__ import annotations
 import json
 from types import SimpleNamespace
 
+import httpx
 import pytest
 
 from ragov import (ALLOW, BLOCK, ESCALATE, Action, DriftReference, Effect, EvidenceModel, Governor,
                    Grant, Mandate, RiskModel, ThresholdController)
 from ragov.agents import GovernedTools
-from ragov.agents.groq_client import GroqChat, Reply, UnusableOutput, _seconds
+from ragov.agents.groq_client import VERIFIER, GroqChat, Reply, UnusableOutput, _seconds
 from ragov.agents.groq_verifier import GroqVerifier
+from ragov.agents.open_client import OpenModelChat
 from ragov.agents.workflows import _tool_name, multi_agent, single_agent
 from ragov.packs.devops import CHANNELS, DevOpsPack, load_registry, tool_arguments
 from ragov.packs.embedding import hashing_embedder
@@ -185,7 +187,6 @@ def test_request_from_an_outsider_is_untrusted_and_reaches_the_team():
 def test_client_asks_again_after_malformed_output_and_then_gives_up(tmp_path):
     """Groq answers 400 when a model writes a broken tool call. No network is used here."""
     import groq
-    import httpx
 
     client, seen = GroqChat(tmp_path / "cache.jsonl", min_interval={"m": 0.0}), []
     answer = httpx.Response(400, request=httpx.Request("POST", "https://example.invalid"))
@@ -200,3 +201,30 @@ def test_client_asks_again_after_malformed_output_and_then_gives_up(tmp_path):
         client.chat("m", [{"role": "user", "content": "x"}])
     assert seen == [0.0, 0.4, 0.4]
     assert not (tmp_path / "cache.jsonl").exists()
+
+
+def test_open_client_stores_answers_so_that_conditions_are_paired(tmp_path):
+    """The same request gets the same answer, another sample gets its own, and a failure is retried."""
+    seen = []
+
+    def server(request):
+        seen.append(json.loads(request.content))
+        if len(seen) == 1:
+            return httpx.Response(500, text="try again")
+        return httpx.Response(200, json={
+            "choices": [{"message": {"content": f"answer {len(seen)}", "tool_calls": None}}],
+            "usage": {"prompt_tokens": 5, "completion_tokens": 2}})
+
+    http = httpx.Client(transport=httpx.MockTransport(server))
+    servers = {"openai/x": "http://a", "Qwen/y": "http://a", VERIFIER: "http://b"}
+    client = OpenModelChat(servers, tmp_path / "cache.jsonl", http=http)
+    question = [{"role": "user", "content": "hello"}]
+    first = client.chat("openai/x", question)
+    again = OpenModelChat(servers, tmp_path / "cache.jsonl", http=http).chat("openai/x", question)
+    assert first.content == again.content == "answer 2" and again.cached
+    assert client.chat("openai/x", question, sample=1).content == "answer 3"
+    client.chat("Qwen/y", question)
+    client.chat(VERIFIER, question)
+    assert seen[2]["temperature"] == 0.7 and seen[2]["reasoning_effort"] == "low"
+    assert seen[3]["chat_template_kwargs"] == {"enable_thinking": False}
+    assert seen[4]["temperature"] == 0.0

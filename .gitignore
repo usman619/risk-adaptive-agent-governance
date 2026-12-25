@@ -7,3 +7,6 @@ src/ragov.egg-info/
 models/
 results/v2/live/groq_cache.jsonl
 results/v2/live/logs/
+labelling/answer_key.json
+results/v2/colab/cache.jsonl
+results/v2/colab/logs/

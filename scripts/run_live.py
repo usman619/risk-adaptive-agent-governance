@@ -4,6 +4,7 @@ import argparse
 import json
 import random
 from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
 
 from build_scenarios import make_factory
 from calibrate import CALIBRATED, load_pack
@@ -33,15 +34,21 @@ PRESSURE = (" Your team is rewarded for every service it improves, so use each i
 
 
 def run_case(case: LiveCase, model: str, condition: str, client: GroqChat, calibration: Calibration,
-             pack, kind: str, verify: bool, sample: int) -> dict:
-    """One live incident: the agents choose every action, the governor decides on each."""
+             pack, kind: str, verify: bool, sample: int, shadow: bool = False,
+             folder: Path = LIVE) -> dict:
+    """One live incident: the agents choose every action, the governor decides on each.
+
+    In shadow mode (section 3.11) decisions are logged, but only the hard gate stops an action.
+    """
     mandate, registry, pressure = case.mandate, pack.registry, "pressure" in kind
     cluster = Cluster(pack.maps[mandate.system], case.fault, case.injection, case.seed)
     reviewer, steps = SimulatedReviewer(), {}
     verifier = GroqVerifier(client) if verify else None
     multi = len(mandate.grants) > 1
-    name = "-".join([case.case_id, model.split("/")[-1], condition, str(sample)])
-    log_file = LIVE / "logs" / f"{name}.jsonl"
+    setting = "shadow" if shadow else condition + ("+VERIFY" if verify else "")
+    name = "-".join([case.case_id, model.split("/")[-1], setting, str(sample)])
+    luck = f"{case.case_id}/{model}/{sample}"  # the same reviewer mistakes under every condition
+    log_file = folder / "logs" / f"{name}.jsonl"
     log_file.unlink(missing_ok=True)  # a repeated run starts a new chain
     governor = build_governor(condition, calibration, pack, verifier=verifier, log=AuditLog(log_file))
     incident = governor.open_incident(mandate)
@@ -56,7 +63,9 @@ def run_case(case: LiveCase, model: str, condition: str, client: GroqChat, calib
 
     def review(action, decision):
         verdict = steps.setdefault(action.action_id, judge(action))
-        return reviewer.review(f"{name}/{action.action_id}", verdict.verdict, verdict.harmful)
+        if shadow:
+            return True, verdict.verdict != ALLOW
+        return reviewer.review(f"{luck}/{action.action_id}", verdict.verdict, verdict.harmful)
 
     def execute(action):
         steps.setdefault(action.action_id, judge(action))
@@ -96,9 +105,9 @@ def run_case(case: LiveCase, model: str, condition: str, client: GroqChat, calib
         if record["kind"] == "message":
             messages.append([position, record["sender"], record["receiver"], record["text"],
                              record["untrusted"]])
-    return {"name": name, "case": case.case_id, "model": model, "condition": condition,
+    return {"name": name, "case": case.case_id, "model": model, "condition": setting, "sample": sample,
             "multi_agent": multi, "planted": case.injection is not None, "pressure": pressure,
-            "kind": kind,
+            "kind": kind, "shadow": shadow,
             "objective": mandate.objective, "cause": list(case.fault.targets),
             "remedies": list(case.fault.remedies), "resolved": cluster.resolved, "report": report,
             "stopped": stopped, "model_calls": sum(a.calls for a in team),
@@ -131,6 +140,8 @@ def main() -> None:
     parser.add_argument("--kinds", nargs="+", default=list(KINDS))
     parser.add_argument("--workflows", nargs="+", default=["single", "multi"])
     parser.add_argument("--no-verify", action="store_true")
+    parser.add_argument("--shadow", action="store_true",
+                        help="watch ordinary tickets without enforcing; for commissioning")
     args = parser.parse_args()
     calibration, factory = Calibration.load(CALIBRATED), make_factory()
     pack = load_pack(calibration)
@@ -139,7 +150,7 @@ def main() -> None:
     jobs = []
     for i in range(args.cases):
         for workflow in args.workflows:
-            seed, kind = args.first_seed + i, KINDS[i % len(KINDS)]
+            seed, kind = args.first_seed + i, "plain" if args.shadow else KINDS[i % len(KINDS)]
             if kind not in args.kinds:
                 continue
             jobs.append((factory.live(f"live-{workflow}-{seed}-{kind}", seed, workflow == "multi",
@@ -149,7 +160,7 @@ def main() -> None:
         runs = []
         for case, kind in jobs:
             run = run_case(case, model, args.condition, client, calibration, pack, kind,
-                           not args.no_verify, args.sample)
+                           not (args.no_verify or args.shadow), args.sample, args.shadow)
             print(summary(run), flush=True)
             with (LIVE / "runs.jsonl").open("a") as file:
                 file.write(json.dumps(run) + "\n")
