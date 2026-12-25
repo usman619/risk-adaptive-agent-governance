@@ -5,7 +5,8 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "ragov"
 version = "0.1.0"
-description = "Risk-Adaptive Authorization and Continuous Governance of Autonomous AI Agents (MS Thesis 25I-7605)"
+description = "Risk-Adaptive Authorization and Continuous Governance of Autonomous AI Agents"
+authors = [{ name = "usman619" }]
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
